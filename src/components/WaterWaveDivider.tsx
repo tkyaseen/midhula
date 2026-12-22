@@ -1,27 +1,29 @@
 interface WaterWaveDividerProps {
-  fillClassName: string;
-  className?: string;
+  topBg: string;
+  bottomFill: string;
   flip?: boolean;
 }
 
 export function WaterWaveDivider({
-  fillClassName,
-  className = "",
+  topBg,
+  bottomFill,
   flip = false,
 }: WaterWaveDividerProps) {
   return (
     <div
       aria-hidden="true"
-      className={`w-full overflow-hidden leading-none select-none pointer-events-none ${
+      className={`wave-wrap relative z-10 w-full overflow-hidden select-none pointer-events-none ${
         flip ? "rotate-180" : ""
-      } ${className}`}
+      }`}
+      style={{ backgroundColor: topBg }}
     >
       <svg
         viewBox="0 0 1440 56"
         preserveAspectRatio="none"
-        className={`block w-full h-8 sm:h-12 ${fillClassName}`}
+        className="wave-svg"
+        style={{ fill: bottomFill }}
       >
-        <path d="M0,28 C240,56 480,4 720,26 C960,48 1200,10 1440,30 L1440,56 L0,56 Z" />
+        <path d="M0,28 C260,56 500,4 740,26 C980,48 1220,10 1440,30 L1440,58 L0,58 Z" />
       </svg>
     </div>
   );

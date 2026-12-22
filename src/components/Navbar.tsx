@@ -10,6 +10,7 @@ import {
   PhoneIcon,
   WhatsAppIcon,
 } from "./Icons";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface NavbarProps {
   selectedCount: number;
@@ -18,9 +19,9 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: "Home", href: "#home" },
-  { label: "Fish Collection", href: "#collection" },
+  { label: "Collection", href: "#collection" },
   { label: "Our Farm", href: "#our-farm" },
-  { label: "Fish Care Guides", href: "#guides" },
+  { label: "Care Guides", href: "#guides" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -30,7 +31,7 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 32);
+      setScrolled(window.scrollY > 36);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -48,21 +49,23 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
+  const overDarkTop = !scrolled;
+
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-300 border-b ${
-        scrolled
-          ? "bg-cream/95 backdrop-blur-md border-border-sand/80 text-ink shadow-sm"
-          : "bg-teal-abyss/95 backdrop-blur-md border-white/10 text-white"
+      className={`sticky top-0 z-40 border-b backdrop-blur-md ${
+        overDarkTop
+          ? "bg-[var(--band-teal)]/92 border-white/10 text-[#f4f1e8]"
+          : "bg-[var(--surface-glass)] border-[var(--border-subtle)] text-[var(--text-primary)] shadow-[var(--shadow-soft)]"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="site-container flex min-h-[64px] items-center justify-between gap-2 py-2.5 sm:min-h-[72px] sm:gap-4">
         {/* Brand Identity */}
         <a
           href="#home"
-          className="flex items-center gap-3 rounded-full py-1 pr-2 transition-opacity hover:opacity-90"
+          className="flex min-w-0 items-center gap-2.5 rounded-full py-0.5 pr-1 transition-opacity hover:opacity-90 sm:gap-3"
         >
-          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-white/20 bg-teal-abyss shadow-sm sm:h-11 sm:w-11">
+          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-white/20 bg-[#07272b] shadow-sm sm:h-11 sm:w-11">
             <Image
               src="/images/brand/logo-transparent.png"
               alt="Midhula Farm Hut official logo"
@@ -72,13 +75,13 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
               preload
             />
           </div>
-          <div className="flex flex-col leading-tight">
-            <span className="font-serif text-base font-semibold tracking-tight sm:text-lg">
+          <div className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate font-serif text-[clamp(0.95rem,2.4vw,1.15rem)] font-semibold tracking-tight">
               {BRAND_INFO.name}
             </span>
             <span
-              className={`text-[11px] font-medium tracking-wide ${
-                scrolled ? "text-ink-muted" : "text-cream/75"
+              className={`hidden truncate text-[11px] font-medium tracking-wide min-[360px]:block ${
+                overDarkTop ? "text-[#f4f1e8]/75" : "text-[var(--text-secondary)]"
               }`}
             >
               Thrissur, Kerala
@@ -89,16 +92,16 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
         {/* Desktop Nav Links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-0.5 lg:flex xl:gap-1"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                scrolled
-                  ? "text-ink/85 hover:bg-cream-alt hover:text-teal-abyss"
-                  : "text-cream/90 hover:bg-white/10 hover:text-white"
+              className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors xl:px-4 ${
+                overDarkTop
+                  ? "text-[#f4f1e8]/90 hover:bg-white/10 hover:text-white"
+                  : "text-[var(--text-primary)]/85 hover:bg-[var(--surface-soft)] hover:text-[var(--text-accent)]"
               }`}
             >
               {item.label}
@@ -107,33 +110,35 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           {selectedCount > 0 && (
             <button
               type="button"
               onClick={onOpenEnquiryList}
               aria-label={`Open enquiry list with ${selectedCount} selected varieties`}
-              className={`inline-flex min-h-[42px] items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                scrolled
-                  ? "border-teal-deep/25 bg-cream-alt text-teal-abyss hover:bg-border-sand/60"
-                  : "border-white/25 bg-white/10 text-white hover:bg-white/20"
+              className={`btn-press hidden min-h-[42px] items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold sm:inline-flex ${
+                overDarkTop
+                  ? "border-white/25 bg-white/10 text-[#f4f1e8] hover:bg-white/20"
+                  : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--surface-soft)]"
               }`}
             >
-              <ListBucketIcon className="h-4 w-4 text-coral" />
-              <span className="hidden sm:inline">Enquiry List</span>
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-coral px-1.5 text-[11px] font-bold text-white">
+              <ListBucketIcon className="h-4 w-4 text-[var(--accent-coral)]" />
+              <span className="hidden xl:inline">Enquiry List</span>
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent-coral)] px-1.5 text-[11px] font-bold text-white">
                 {selectedCount}
               </span>
             </button>
           )}
 
+          <ThemeToggle overDarkTop={overDarkTop} />
+
           <a
             href={BRAND_INFO.defaultWhatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-[42px] items-center gap-2 rounded-full bg-whatsapp px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp-hover sm:inline-flex"
+            className="btn-press group hidden min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full bg-[var(--accent-whatsapp)] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[var(--accent-whatsapp-hover)] sm:inline-flex"
           >
-            <WhatsAppIcon className="h-4 w-4" />
+            <WhatsAppIcon className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
             <span>WhatsApp</span>
           </a>
 
@@ -144,10 +149,10 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden ${
-              scrolled
-                ? "border-border-sand bg-cream text-ink hover:bg-cream-alt"
-                : "border-white/20 bg-white/10 text-white hover:bg-white/20"
+            className={`btn-press inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border sm:h-11 sm:w-11 lg:hidden ${
+              overDarkTop
+                ? "border-white/20 bg-white/10 text-[#f4f1e8] hover:bg-white/20"
+                : "border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--surface-soft)]"
             }`}
           >
             {menuOpen ? (
@@ -164,7 +169,7 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
         <nav
           id="mobile-navigation"
           aria-label="Mobile Navigation"
-          className="border-t border-white/10 bg-teal-abyss px-4 pb-6 pt-4 text-white lg:hidden"
+          className="border-t border-white/10 bg-[var(--band-teal)] px-4 pb-6 pt-3 text-[#f4f1e8] lg:hidden"
         >
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
@@ -172,15 +177,37 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[48px] items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-cream/95 transition-colors hover:bg-white/10"
+                className="group flex min-h-[48px] items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-[#f4f1e8]/95 transition-colors hover:bg-white/10"
               >
                 <span>{item.label}</span>
-                <span aria-hidden="true" className="text-coral">
+                <span
+                  aria-hidden="true"
+                  className="text-[var(--coral-on-dark)] transition-transform duration-200 group-hover:translate-x-1"
+                >
                   →
                 </span>
               </a>
             ))}
           </div>
+
+          {selectedCount > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenEnquiryList();
+              }}
+              className="btn-press mt-3 flex min-h-[48px] w-full items-center justify-between rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white"
+            >
+              <span className="flex items-center gap-2.5">
+                <ListBucketIcon className="h-4 w-4 text-[var(--coral-on-dark)]" />
+                Review Enquiry List
+              </span>
+              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--accent-coral)] px-2 text-xs font-bold">
+                {selectedCount}
+              </span>
+            </button>
+          )}
 
           <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-4 sm:grid-cols-2">
             <a
@@ -188,7 +215,7 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-hover"
+              className="btn-press flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[var(--accent-whatsapp)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-whatsapp-hover)]"
             >
               <WhatsAppIcon className="h-4 w-4" />
               <span>Order on WhatsApp</span>
@@ -196,7 +223,7 @@ export function Navbar({ selectedCount, onOpenEnquiryList }: NavbarProps) {
             <a
               href={BRAND_INFO.primaryPhoneHref}
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/15"
+              className="btn-press flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/15"
             >
               <PhoneIcon className="h-4 w-4" />
               <span>Call {BRAND_INFO.primaryPhoneDisplay}</span>
